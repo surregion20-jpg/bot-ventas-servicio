@@ -13,7 +13,8 @@ MENU = ("¡Hola! 👋 Soy el asistente de ventas.\n"
         "2️⃣ Precio\n"
         "3️⃣ Cómo funciona / qué necesito\n"
         "4️⃣ Quiero contratarlo\n"
-        "5️⃣ Hablar con Jean")
+        "5️⃣ Hablar con Jean\n"
+        "6️⃣ *Prueba*: habla con la IA y hazle preguntas")
 
 QUE_HACE = ("🤖 *Automatizaciones para tu negocio*\n"
             "Creamos asistentes de WhatsApp a medida de tu negocio:\n"
@@ -126,8 +127,29 @@ def responder_ia(chat_id, mensaje):
             continue
     return None
 
+en_prueba = set()
+
+PRUEBA = ("🧪 *Prueba: habla con la IA*\n"
+          "Pregúntame lo que quieras, como si hablaras con una IA de verdad. "
+          "Así respondería el asistente de tu negocio a tus clientes.\n\n"
+          "Escribe *salir* para volver al menú.")
+
 def responder(mensaje, chat_id, sender=""):
     msg = normalizar(mensaje)
+    if chat_id in en_prueba:
+        if msg in ("salir", "servicios", "inicio", "menu", "volver", "0"):
+            en_prueba.discard(chat_id)
+            esperando[chat_id] = True
+            return [MENU]
+        texto_ia = responder_ia(chat_id, mensaje)
+        if texto_ia:
+            return [texto_ia]
+        return ["Ahora mismo la IA de prueba no está disponible. "
+                "Escribe *salir* para volver al menú o *5* para hablar con Jean."]
+    if msg in ("6", "prueba", "probar", "hablar con la ia", "hablar con ia"):
+        en_prueba.add(chat_id)
+        esperando[chat_id] = False
+        return [PRUEBA]
     if msg in ("servicios", "inicio", "menu", "volver", "0", "hola",
                "buenas", "buenos dias", "buenas tardes", "buenas noches") \
             or "que ofreces" in msg or "que vendes" in msg:
