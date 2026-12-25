@@ -81,7 +81,7 @@ def ia_gemini(mensajes):
         raise RuntimeError("sin clave")
     texto = SISTEMA + "\n\n" + "\n".join(mensajes)
     d = _post("https://generativelanguage.googleapis.com/v1beta/models/"
-              "gemini-2.5-flash:generateContent",
+              "gemini-flash-latest:generateContent",
               {"contents": [{"parts": [{"text": texto}]}]},
               {"x-goog-api-key": clave})
     return d["candidates"][0]["content"]["parts"][0]["text"].strip()
