@@ -118,7 +118,7 @@ def responder_ia(chat_id, mensaje):
     luego OpenRouter, pasándole la conversación a la siguiente."""
     historial.setdefault(chat_id, []).append("Cliente: " + mensaje)
     historial[chat_id] = historial[chat_id][-10:]
-    for ia in (ia_gemini, ia_groq, ia_openrouter, ia_cerebras):
+    for ia in (ia_openrouter, ia_gemini, ia_groq, ia_cerebras):
         try:
             texto = ia(historial[chat_id])
             if texto:
