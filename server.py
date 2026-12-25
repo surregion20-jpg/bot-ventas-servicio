@@ -72,7 +72,7 @@ def _post(url, datos, cabeceras):
     req = urllib.request.Request(
         url, data=json.dumps(datos).encode(),
         headers={"Content-Type": "application/json", **cabeceras})
-    with urllib.request.urlopen(req, timeout=25) as r:
+    with urllib.request.urlopen(req, timeout=12) as r:
         return json.loads(r.read())
 
 def ia_gemini(mensajes):
@@ -180,16 +180,6 @@ def responder(mensaje, chat_id, sender=""):
 
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
-        if self.path.startswith("/debug-ia"):
-            salida = {}
-            for nombre, ia in (("gemini", ia_gemini), ("groq", ia_groq),
-                               ("openrouter", ia_openrouter),
-                               ("cerebras", ia_cerebras)):
-                try:
-                    salida[nombre] = ia(["Cliente: Di solo: hola"])[:80]
-                except Exception as e:
-                    salida[nombre] = type(e).__name__ + ": " + str(e)[:200]
-            return self._json(200, salida)
         self._json(200, {"ok": True, "bot": "ventas-servicio"})
 
     def do_POST(self):
