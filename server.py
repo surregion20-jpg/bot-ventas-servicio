@@ -105,7 +105,7 @@ def ia_openrouter(mensajes):
     return ia_openai_compatible(
         "https://openrouter.ai/api/v1/chat/completions",
         os.environ.get("OPENROUTER_API_KEY", ""),
-        "meta-llama/llama-3.3-70b-instruct:free", mensajes)
+        "openrouter/free", mensajes)
 
 def ia_cerebras(mensajes):
     return ia_openai_compatible(
