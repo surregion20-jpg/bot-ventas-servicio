@@ -180,6 +180,16 @@ def responder(mensaje, chat_id, sender=""):
 
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
+        if self.path.startswith("/debug-ia"):
+            salida = {}
+            for nombre, ia in (("gemini", ia_gemini), ("groq", ia_groq),
+                               ("openrouter", ia_openrouter),
+                               ("cerebras", ia_cerebras)):
+                try:
+                    salida[nombre] = ia(["Cliente: Di solo: hola"])[:80]
+                except Exception as e:
+                    salida[nombre] = type(e).__name__ + ": " + str(e)[:200]
+            return self._json(200, salida)
         self._json(200, {"ok": True, "bot": "ventas-servicio"})
 
     def do_POST(self):
